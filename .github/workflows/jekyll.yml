@@ -6,6 +6,12 @@ on:
   push:
     branches: ["main"]
 
+  # Rebuild after the weekly citation refresh commits new counts
+  # (a commit made with GITHUB_TOKEN cannot itself trigger the push event above).
+  workflow_run:
+    workflows: ["Update publication citations"]
+    types: [completed]
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 

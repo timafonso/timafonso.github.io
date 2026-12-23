@@ -1,0 +1,42 @@
+# Monthly check for preprints that have since appeared in a peer-reviewed venue.
+# When one is found, the publication's front matter is updated mechanically and
+# a PULL REQUEST is opened for you to review (and hand-polish the citation /
+# BibTeX / arXiv links) before it goes live. Nothing is published automatically.
+name: Detect published preprints
+
+on:
+  schedule:
+    - cron: "0 7 1 * *"   # 1st of each month, 07:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  detect:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install dependencies
+        run: python3 -m pip install --upgrade requests
+
+      - name: Detect newly published preprints
+        id: detect
+        env:
+          OPENALEX_MAILTO: ${{ vars.OPENALEX_MAILTO }}
+        run: python3 scripts/update_publications.py venues
+
+      - name: Open a review pull request
+        if: steps.detect.outputs.changes == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: auto/published-preprints
+          delete-branch: true
+          add-paths: _publications/*.md
+          commit-message: "Update venue/category for newly published preprint(s)"
+          title: "Preprint(s) now published in a venue — please review"
+          body: ${{ steps.detect.outputs.body }}
+          labels: automated

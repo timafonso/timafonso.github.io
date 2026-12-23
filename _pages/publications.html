@@ -9,6 +9,10 @@ author_profile: true
   <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
 {% endif %}
 
+{% if site.data.citations.total and site.data.citations.total > 0 %}
+  <p class="citations-summary"><i class="fa fa-quote-right" aria-hidden="true"></i> <strong>{{ site.data.citations.total }}</strong> citations across {{ site.publications | size }} publications <span class="citations-summary__meta">(via <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a>, updated {{ site.data.citations.updated }})</span></p>
+{% endif %}
+
 {% include base_path %}
 
 <!-- New style rendering if publication categories are defined -->

@@ -1,0 +1,44 @@
+/* ==========================================================================
+   Citation count badge + summary (auto-updated from OpenAlex)
+   See _data/citations.yml and scripts/update_publications.py
+   ========================================================================== */
+
+.citation-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    margin: 0.25em 0 0.5em;
+    padding: 0.15em 0.6em;
+    font-size: 0.75em;
+    font-weight: 600;
+    line-height: 1.6;
+    text-decoration: none;
+    border: 1px solid var(--global-border-color);
+    border-radius: 999px;
+    color: var(--global-text-color);
+    background: var(--global-footer-bg-color);
+    transition: all 0.15s ease-in-out;
+
+    &:hover,
+    &:focus {
+        color: #fff;
+        border-color: var(--global-link-color);
+        background: var(--global-link-color);
+        text-decoration: none;
+    }
+
+    .fa {
+        font-size: 0.85em;
+        opacity: 0.8;
+    }
+}
+
+.citations-summary {
+    font-size: 0.9em;
+    margin: 0.5em 0 1.25em;
+
+    .citations-summary__meta {
+        color: var(--global-fig-caption-color, #777);
+        font-weight: 400;
+    }
+}

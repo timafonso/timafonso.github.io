@@ -1,0 +1,46 @@
+# Weekly refresh of each publication's citation count from OpenAlex.
+# Writes _data/citations.yml and commits it; the Pages deploy workflow then
+# rebuilds the site (it listens for this workflow via `workflow_run`).
+name: Update publication citations
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # every Monday, 06:00 UTC
+  workflow_dispatch:       # lets you run it on demand from the Actions tab
+
+permissions:
+  contents: write
+
+# Don't let two refreshes race each other.
+concurrency:
+  group: update-citations
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Install dependencies
+        run: python3 -m pip install --upgrade requests
+
+      - name: Fetch citation counts from OpenAlex
+        env:
+          # Optional: set a repo variable OPENALEX_MAILTO to your e-mail to join
+          # OpenAlex's faster "polite pool". Left empty, no e-mail is sent.
+          OPENALEX_MAILTO: ${{ vars.OPENALEX_MAILTO }}
+        run: python3 scripts/update_publications.py citations
+
+      - name: Commit updated counts (if any changed)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- _data/citations.yml; then
+            echo "Citation counts unchanged — nothing to commit."
+          else
+            git add _data/citations.yml
+            git commit -m "Update publication citation counts (OpenAlex)"
+            git push
+          fi

@@ -2,6 +2,16 @@
 {% capture _nl %}
 {% endcapture %}
 
+<!-- Citation-count badge (auto-updated from OpenAlex; see _data/citations.yml).
+     Keyed by the last segment of the page/post permalink. Hidden when 0 or unknown. -->
+{% assign _cite_key = include.url | split: '/' | last %}
+{% assign _cite = site.data.citations.papers[_cite_key] %}
+{% if _cite and _cite.count > 0 %}
+<a class="citation-badge" href="https://openalex.org/{{ _cite.openalex }}" target="_blank" rel="noopener" title="Citations via OpenAlex, updated {{ site.data.citations.updated }}">
+  <i class="fa fa-quote-right" aria-hidden="true"></i> {{ _cite.count }} citation{% if _cite.count != 1 %}s{% endif %}
+</a>
+{% endif %}
+
 <!-- Render the citation if supplied -->
 {% if include.citation %}
 <p class="publication-citation" itemprop="description">{{ include.citation }}
