@@ -1,4 +1,6 @@
-<script type="module" src="{{ base_path }}/assets/js/main.min.js"></script>
+<!-- Root-relative so the ES module always loads same-origin (an absolute cross-origin
+     module URL is blocked by CORS, which previously broke all bundled JS on the custom domain). -->
+<script type="module" src="{{ '/assets/js/main.min.js' | relative_url }}"></script>
 
 <script>
   /* Copy a publication's BibTeX entry to the clipboard (works without the bundled JS). */
