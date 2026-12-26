@@ -6,7 +6,8 @@
     ========================================================================== */
 
 /* Color codes used for the theme */
-$primary-color              : #2f6fb5;
+$primary-color              : #1034A6;   /* Egyptian blue (primary) */
+$accent-color               : #13A89E;   /* turquoise (secondary accent) */
 $gray                       : #6b6456;
 $dark-gray                  : mix(#000, $gray, 40%);
 $darker-gray                : mix(#000, $gray, 60%);
@@ -15,11 +16,11 @@ $lighter-gray               : mix(#fff, $gray, 90%);
 
 $background                 : #f4f1ea;   /* warm light beige / greige */
 $text                       : #2d2a26;   /* warm charcoal */
-$link                       : #2f6fb5;
+$link                       : #1034A6;
 
 /* Color codes used for the site */
 $danger-color               : #ee5f5b;
-$info-color                 : #2f6fb5;
+$info-color                 : #1034A6;
 $notice-color               : #6b6456;
 $success-color              : #62c462;
 $warning-color              : #f89406;
@@ -37,6 +38,7 @@ $sidebar-screen-min-width   : 1024px;
 /* Light (warm grey / beige) theme for the site */
 :root {
     --global-base-color                 : #{$primary-color};
+    --global-accent-color               : #{$accent-color};
     --global-bg-color                   : #{$background};
     --global-footer-bg-color            : #ebe6db;
     --global-border-color               : #ded7c9;
@@ -45,7 +47,7 @@ $sidebar-screen-min-width   : 1024px;
     --global-code-text-color            : #3a362f;
     --global-fig-caption-color          : #{$dark-gray};
     --global-link-color                 : #{$link};
-    --global-link-color-hover           : mix(#000, $link, 20%);
+    --global-link-color-hover           : #{$accent-color};
     --global-link-color-visited         : mix(#000, $link, 10%);
     --global-masthead-link-color        : #{$text};
     --global-masthead-link-color-hover  : #{$primary-color};

@@ -1,0 +1,45 @@
+/* ==========================================================================
+   SECONDARY ACCENT + BACKGROUND SHAPES
+   Turquoise accent (var(--global-accent-color), set per theme) applied across
+   the UI, plus a subtle dot-grid background. Imported last so it overrides
+   theme defaults. Palette lives in _navy_light.scss / _navy_dark.scss.
+   ========================================================================== */
+
+/* Subtle dot grid behind the whole page (medium intensity). */
+body {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--global-accent-color) 16%, transparent) 1.4px,
+    transparent 1.6px
+  );
+  background-size: 22px 22px;
+}
+
+/* Accent bar across the top of the masthead. */
+.masthead {
+  border-top: 3px solid var(--global-accent-color);
+}
+
+/* Nav hover underline in the accent colour. */
+.greedy-nav .visible-links a:before {
+  background: var(--global-accent-color);
+}
+
+/* Sidebar: accent ring on the avatar, accent biographic icons. */
+.author__avatar img {
+  @include breakpoint($large) {
+    border: 3px solid var(--global-accent-color);
+  }
+}
+.author__urls li > i {
+  color: var(--global-accent-color);
+}
+
+/* Content section headings underlined in a tinted accent. */
+.page__content h2 {
+  border-bottom: 2px solid color-mix(in srgb, var(--global-accent-color) 50%, var(--global-border-color));
+}
+
+/* Accent rule above the footer. */
+.page__footer {
+  border-top: 3px solid var(--global-accent-color);
+}
