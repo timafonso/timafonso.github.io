@@ -8,7 +8,7 @@
 
 # Basic Site Settings
 locale                   : "en-US"
-site_theme               : "navy" # The available themes options are "default", "air", "sunrise", "mint", "dirt", "contrast" and "navy" (custom dark blue)
+site_theme               : "mint" # The available themes options are "default", "air", "sunrise", "mint", "dirt", "contrast" and "navy" (custom dark blue)
 title                    : "Martim Afonso"
 title_separator          : "-"
 name                     : &name "Martim Afonso"
@@ -28,7 +28,9 @@ author:
   pronouns         : "he/him"
   bio              : "PhD candidate in Computer Science — automating the formal verification of software through Agentic Theorem Proving."
   location         : "Lisbon, Portugal"
-  employer         : "INESC-ID / Instituto Superior Técnico"
+  employer         : '<a href="https://www.inesc-id.pt/">INESC-ID</a> / <a href="https://tecnico.ulisboa.pt/">Instituto Superior Técnico</a>'
+  group            : "SR-Lab"                     # research group / lab name (shown in the sidebar)
+  group_url        : "https://sr-lab.github.io/"  # link for the group
   uri              : # URL
   email            : "martim.afonso@tecnico.ulisboa.pt"
 
