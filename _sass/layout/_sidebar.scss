@@ -323,4 +323,12 @@
       text-decoration: underline;
     }
   }
+
+  // Biographic lines (e.g. employer institutions) can hold more than one link;
+  // keep those links inline so they stay on a single line instead of stacking.
+  li.author__desktop a {
+    display: inline;
+    margin-bottom: 0;
+    padding-right: 0;
+  }
 }
